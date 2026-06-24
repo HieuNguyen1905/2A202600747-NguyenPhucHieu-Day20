@@ -1,0 +1,36 @@
+{
+  "query": "Compare single-agent and multi-agent workflows for customer support",
+  "route_history": [],
+  "trace": [
+    {
+      "name": "baseline.started",
+      "payload": {
+        "model": "gpt-4o-mini"
+      }
+    },
+    {
+      "name": "baseline.completed",
+      "payload": {
+        "duration_seconds": 6.389939900022,
+        "source_count": 5
+      }
+    }
+  ],
+  "agent_results": [
+    {
+      "agent": "writer",
+      "content": "In customer support, workflows can be structured using either single-agent or multi-agent systems, each offering distinct advantages and considerations.\n\n**Single-Agent Workflows**\n\nA single-agent system involves one entity that perceives its environment, makes decisions, reasons, and acts to achieve its goals. This architecture is suitable for tasks that are well-defined, narrow, and manageable by one entity. For example, a customer support bot that answers questions from a knowledge base operates as a single agent. ([learn.microsoft.com](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design?utm_source=openai))\n\n*Advantages:*\n\n- **Simplicity:** Easier to design, implement, and maintain due to a centralized control structure.\n- **Efficiency:** Suitable for straightforward tasks with limited complexity.\n\n*Limitations:*\n\n- **Scalability Constraints:** As the complexity of tasks increases, a single agent may struggle to handle multiple systems or diverse decision-making processes.\n- **Limited Modularity:** Harder to separate concerns and extend functionality incrementally.\n- **Reduced Robustness:** A failure in the agent can impact the entire system.\n\n**Multi-Agent Workflows**\n\nIn contrast, a multi-agent system decomposes complex tasks into subtasks, delegating them to different specialized agents coordinated by an orchestrator. This approach is beneficial when tasks involve multiple systems, different types of decisions, or steps that benefit from separate permissions and guardrails. ([zoho.com](https://www.zoho.com/agents/resources/help/platform-reference/multi-agents.html?utm_source=openai))\n\n*Advantages:*\n\n- **Specialization:** Each agent can focus on a specific aspect of the task, leading to more efficient and accurate processing.\n- **Scalability:** Easily accommodates complex workflows by adding or modifying agents without overhauling the entire system.\n- **Flexibility:** Facilitates parallel processing and can handle tasks that span multiple domains or require diverse reasoning.\n\n*Limitations:*\n\n- **Increased Complexity:** Designing and managing multiple agents requires careful coordination and can be more complex.\n- **Potential for Fragmented Context:** Without a shared context, agents may produce conflicting outputs, leading to inconsistencies.\n\n**Decision Framework**\n\nChoosing between single-agent and multi-agent systems depends on the specific requirements of the customer support workflow:\n\n- **Single-Agent Systems:** Ideal for linear workflows with well-defined tasks and minimal complexity.\n- **Multi-Agent Systems:** Preferred for complex, multi-step processes that require specialization, parallel processing, or integration across various systems.\n\nIn practice, many organizations start with a single-agent system and transition to a multi-agent architecture as the complexity of their workflows increases. This evolution allows for scalability and adaptability in handling diverse customer support scenarios. ([learn.microsoft.com](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design?utm_source=openai))\n\n**Sources:**\n\n- ([learn.microsoft.com](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design?utm_source=openai))\n- ([zoho.com](https://www.zoho.com/agents/resources/help/platform-reference/multi-agents.html?utm_source=openai))",
+      "metadata": {
+        "mode": "single-agent",
+        "duration_seconds": 6.389939900022
+      }
+    }
+  ],
+  "errors": [],
+  "usage": {
+    "input_tokens": 8561,
+    "output_tokens": 654,
+    "estimated_cost_usd": 0.01167655,
+    "web_search_calls": 1
+  }
+}

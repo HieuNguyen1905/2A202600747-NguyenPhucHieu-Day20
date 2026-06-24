@@ -11,5 +11,4 @@ build/
 reports/*.json
 reports/*.md
 !reports/benchmark_report.md
-reports/traces/*.json
 !.gitkeep

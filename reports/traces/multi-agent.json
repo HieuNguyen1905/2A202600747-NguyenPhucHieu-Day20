@@ -1,0 +1,132 @@
+{
+  "query": "What is LangGraph and when should a team use it?",
+  "route_history": [
+    "researcher",
+    "analyst",
+    "writer",
+    "done"
+  ],
+  "trace": [
+    {
+      "name": "workflow.started",
+      "payload": {
+        "max_iterations": 6,
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "name": "agent.completed",
+      "payload": {
+        "agent": "supervisor",
+        "duration_seconds": 3.270001616328955e-05,
+        "route": "researcher",
+        "iteration": 1
+      }
+    },
+    {
+      "name": "agent.failed",
+      "payload": {
+        "agent": "researcher",
+        "error": "OpenAI request failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: [REDACTED] You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}"
+      }
+    },
+    {
+      "name": "agent.completed",
+      "payload": {
+        "agent": "supervisor",
+        "duration_seconds": 1.009996049106121e-05,
+        "route": "analyst",
+        "iteration": 2
+      }
+    },
+    {
+      "name": "agent.failed",
+      "payload": {
+        "agent": "analyst",
+        "error": "OpenAI request failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: [REDACTED] You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}"
+      }
+    },
+    {
+      "name": "agent.completed",
+      "payload": {
+        "agent": "supervisor",
+        "duration_seconds": 8.199946023523808e-06,
+        "route": "writer",
+        "iteration": 3
+      }
+    },
+    {
+      "name": "agent.failed",
+      "payload": {
+        "agent": "writer",
+        "error": "OpenAI request failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: [REDACTED] You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}"
+      }
+    },
+    {
+      "name": "agent.completed",
+      "payload": {
+        "agent": "supervisor",
+        "duration_seconds": 7.900060154497623e-06,
+        "route": "done",
+        "iteration": 4
+      }
+    },
+    {
+      "name": "workflow.completed",
+      "payload": {
+        "completed": true,
+        "iterations": 4,
+        "errors": 3
+      }
+    }
+  ],
+  "agent_results": [
+    {
+      "agent": "supervisor",
+      "content": "route=researcher",
+      "metadata": {
+        "duration_seconds": 3.270001616328955e-05,
+        "route": "researcher",
+        "iteration": 1
+      }
+    },
+    {
+      "agent": "supervisor",
+      "content": "route=analyst",
+      "metadata": {
+        "duration_seconds": 1.009996049106121e-05,
+        "route": "analyst",
+        "iteration": 2
+      }
+    },
+    {
+      "agent": "supervisor",
+      "content": "route=writer",
+      "metadata": {
+        "duration_seconds": 8.199946023523808e-06,
+        "route": "writer",
+        "iteration": 3
+      }
+    },
+    {
+      "agent": "supervisor",
+      "content": "route=done",
+      "metadata": {
+        "duration_seconds": 7.900060154497623e-06,
+        "route": "done",
+        "iteration": 4
+      }
+    }
+  ],
+  "errors": [
+    "researcher failed: OpenAI request failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: [REDACTED] You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}",
+    "analyst failed: OpenAI request failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: [REDACTED] You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}",
+    "writer failed: OpenAI request failed: Error code: 401 - {'error': {'message': 'Incorrect API key provided: [REDACTED] You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}"
+  ],
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "web_search_calls": 0
+  }
+}
