@@ -59,7 +59,7 @@ Trace + Benchmark Report
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
-pip install -e "[dev]"
+pip install -e "[dev,llm]"
 cp .env.example .env
 ```
 
@@ -88,7 +88,7 @@ python -m multi_agent_research_lab.cli baseline \
   --query "Research GraphRAG state-of-the-art and write a 500-word summary"
 ```
 
-Lệnh này chỉ chạy khung baseline tối giản. Học viên cần tự triển khai logic LLM thực tế trong `src/multi_agent_research_lab/services/llm_client.py`.
+Lệnh này chạy single-agent baseline với OpenAI Responses API và hosted web search.
 
 ### 5. Chạy multi-agent skeleton
 
@@ -97,7 +97,15 @@ python -m multi_agent_research_lab.cli multi-agent \
   --query "Research GraphRAG state-of-the-art and write a 500-word summary"
 ```
 
-Mặc định lệnh sẽ báo các `TODO` cần làm. Đây là chủ đích của starter repo.
+Lệnh này chạy workflow Supervisor → Researcher → Analyst → Writer bằng LangGraph.
+
+### 6. Chạy benchmark
+
+```bash
+python -m multi_agent_research_lab.cli benchmark
+```
+
+Kết quả được ghi vào `reports/benchmark_report.md`; trace JSON nằm trong `reports/traces/`.
 
 ## Milestones trong 2 giờ lab
 
@@ -120,23 +128,15 @@ Mặc định lệnh sẽ báo các `TODO` cần làm. Đây là chủ đích c�
 - Không để agent chạy vô hạn: dùng `max_iterations`, `timeout_seconds`.
 - Có benchmark report thay vì chỉ demo output đẹp.
 
-## TODO chính cho học viên
+## Phần đã triển khai
 
-Tìm trong code các marker:
-
-```bash
-grep -R "TODO(student)" -n src tests docs
-```
-
-Các phần học viên cần tự làm:
-
-1. Implement LLM client.
-2. Implement web/search client hoặc mock search source.
-3. Implement routing decision trong Supervisor.
-4. Implement từng worker agent.
-5. Build LangGraph workflow.
-6. Thêm tracing provider thật: LangSmith, Langfuse hoặc OpenTelemetry.
-7. Viết benchmark report.
+1. OpenAI Responses API client với retry, timeout, token và cost accounting.
+2. Hosted web search và chuẩn hóa citation.
+3. Supervisor routing cùng guardrail/fallback.
+4. Researcher, Analyst, Writer và Critic.
+5. LangGraph workflow.
+6. Local JSON trace và LangSmith OpenAI tracing.
+7. Benchmark report single-agent so với multi-agent.
 
 ## Deliverables
 

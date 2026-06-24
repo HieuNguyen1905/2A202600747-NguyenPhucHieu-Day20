@@ -14,6 +14,14 @@ class AgentName(StrEnum):
     CRITIC = "critic"
 
 
+class RouteName(StrEnum):
+    RESEARCHER = "researcher"
+    ANALYST = "analyst"
+    WRITER = "writer"
+    CRITIC = "critic"
+    DONE = "done"
+
+
 class ResearchQuery(BaseModel):
     query: str = Field(..., min_length=5)
     max_sources: int = Field(default=5, ge=1, le=20)
@@ -35,7 +43,14 @@ class SourceDocument(BaseModel):
 
 class BenchmarkMetrics(BaseModel):
     run_name: str
+    query: str = ""
     latency_seconds: float
     estimated_cost_usd: float | None = None
     quality_score: float | None = Field(default=None, ge=0, le=10)
+    input_tokens: int = Field(default=0, ge=0)
+    output_tokens: int = Field(default=0, ge=0)
+    source_count: int = Field(default=0, ge=0)
+    citation_coverage: float | None = Field(default=None, ge=0, le=1)
+    failure_rate: float = Field(default=0, ge=0, le=1)
+    success: bool = True
     notes: str = ""
